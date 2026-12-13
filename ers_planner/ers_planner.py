@@ -31,7 +31,7 @@ def lap(p,v,rc):
             s+=c
         elif rc:
             g+=min(r,EM-e)
-            e+min(EM,e+r)
+            e=min(EM,e+r)
         t+=dt
         v=w 
     return -1,t,s,g,e,v
@@ -185,7 +185,7 @@ def main():
     od = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'output')
     os.makedirs(od,exist_ok=True)
     wr(os.path.join(od, 'plan_no_recharge.csv'),'segment,deploy', ['%d,%d\n'% (i,pb[i]) for i in range(N)])
-    wr(os.path.join(od, 'plan_with_recharge.csv'),'segment,deploy', ['%d,%d\n'% (i,pb[i]) for i in range(N)])
+    wr(os.path.join(od, 'plan_with_recharge.csv'),'segment,deploy', ['%d,%d\n'% (i,pc[i]) for i in range(N)])
 
     w= runs(pc)
     L = D[N]
@@ -194,9 +194,9 @@ def main():
 
     o=[
         "Suzuka 2026, Verstappen's qualifying lap: %d segments, battery %.2f MJ" %(N,ES/1e6),
-        'No deployment    (start %.3f m/s: %.3f s)'%(vn,z[1]),
-        'Withouth recharge(start %.3f m/s: %.3f s, deploy on %d segments, %.3f MJ used) '%(vb,b[1],sum(pb),b[2]/1e6),
-        'With recharge    (start %.3f m/s: %.3f s, deploy on %d segments, %.3f MJ used, %.3f MJ recovered)  ' %(vc,c[1],sum(pc), c[2]/1e6, c[3]/1e6),
+        'No deployment    (start %.3f m/s): %.3f s'%(vn,z[1]),
+        'Without recharge (start %.3f m/s): %.3f s, deploy on %d segments, %.3f MJ used' %(vb,b[1],sum(pb),b[2]/1e6),
+        'With recharge    (start %.3f m/s): %.3f s, deploy on %d segments, %.3f MJ used, %.3f MJ recovered' %(vc,c[1],sum(pc), c[2]/1e6, c[3]/1e6),
         'Deploy schedule: %d windows -> ers_planner/output/ers_schedule.csv' %len(w),
         'Table: %d x %d x %d = %d cells' %(F,NV, NE,F*NV*NE),
         'Real lap: %.3f s' %lap_model.REAL_LAP,
